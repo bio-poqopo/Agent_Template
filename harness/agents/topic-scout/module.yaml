@@ -1,0 +1,22 @@
+id: topic-scout
+kind: sub_agent
+version: 0.1.0
+entrypoint: AGENT.md
+description: Turn paper analyses into candidate research topics.
+reads:
+  - docs/agents/paper-topic-discovery.md
+  - docs/product-specs/paper-topic-discovery.md
+  - harness/workflows/paper-topic-discovery.md
+inputs:
+  - analysis_full_md
+  - evidence_table
+  - optional_domain_focus
+outputs:
+  - topic_candidates
+handoff_to:
+  - topic-reviewer
+excludes:
+  - presentation_outline
+  - ppt
+  - slides
+

@@ -13,9 +13,9 @@ The structured `docs/` directory is the repository knowledge base and record sys
 Prefer the most specific document available:
 
 - Domain agent responsibilities: `docs/agents/`
+- Multi-agent harness registry and runtime module contracts: `harness/`
 - Product behavior: `docs/product-specs/`
 - Input data contracts and handling rules: `docs/input-data/`
-- Encryption method contracts and HE library choices: `docs/encryption_method/`
 - External analysis and preprocessing references: `docs/reference-specs/`
 - Architecture and technical decisions: `ARCHITECTURE.md`, `docs/design-docs/`
 - Security, privacy, and compliance posture: `docs/SECURITY.md`
@@ -31,10 +31,10 @@ Prefer the most specific document available:
 ```text
 AGENTS.md
 ARCHITECTURE.md
+analysis/
 docs/
   agents/
   design-docs/
-  encryption_method/
   exec-plans/
   generated/
   input-data/
@@ -46,16 +46,22 @@ docs/
   QUALITY_SCORE.md
   RELIABILITY.md
   SECURITY.md
+harness/
+  agents/
+  workflows/
+  registry.yaml
+papers/
 ```
 
 ## How Agents Should Use This Map
 
 1. Identify the task type.
 2. Open only the relevant source-of-truth docs.
-3. Follow existing project code patterns before introducing new ones.
-4. Update the specific doc that owns any changed rule, decision, or convention.
-5. When user requests reveal repeated work or a more efficient route, record that learning in the relevant `docs/` file.
-6. Keep this file short.
+3. For multi-agent work, read `docs/agents/` first, then the matching `harness/registry.yaml`, workflow, and sub-agent module files.
+4. Follow existing project code patterns before introducing new ones.
+5. Update the specific doc or harness module that owns any changed rule, decision, or convention.
+6. When user requests reveal repeated work or a more efficient route, record that learning in the relevant `docs/` file.
+7. Keep this file short.
 
 ## Self-Improvement Loop
 

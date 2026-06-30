@@ -1,22 +1,21 @@
 # Core Beliefs
 
-## Privacy Must Be Designed Into The Workflow
+## Source Handling Must Be Designed Into The Workflow
 
-Homomorphic encryption is useful only when the surrounding workflow protects data before and after encrypted computation. Encoding, metadata handling, decryption, reporting, and audit logs can all leak sensitive information if they are treated casually.
+Paper analysis is useful only when the workflow respects source boundaries. DOI, URL, abstract, local PDF, extracted text, and generated notes should be handled differently and recorded explicitly.
 
-## Correctness Comes Before Novelty
+## Evidence Comes Before Novelty
 
-Encrypted computation can make ordinary numerical mistakes harder to see. Every encrypted path should have a plaintext-equivalent path, deterministic fixtures, and accuracy or precision thresholds.
+Research-topic ideas are only useful when the evidence path is visible. Every topic candidate should trace back to paper claims, datasets, metrics, figures, limitations, or explicit missing evidence.
 
-## Healthcare Claims Need Humility
+## Topic Claims Need Humility
 
-The system should distinguish between research analytics, operational decision support, and clinical interpretation. Clinical language must be conservative, evidence-linked, and reviewed.
+The system should distinguish between paper summary, author claim, analyst interpretation, and proposed next work. Speculative ideas must be labeled as such.
 
-## Genetics Data Is Deeply Identifying
+## PDFs Are Not The Default Interface
 
-Genomic data should be treated as persistently sensitive even when direct identifiers are removed. De-identification alone is not enough to assume low risk.
+PDF parsing is expensive and can be brittle. Prefer DOI, URL, metadata, and abstract triage before full-paper extraction.
 
 ## Good Defaults Matter
 
-Agents should bias toward synthetic data, minimal logging, explicit parameters, reviewed dependencies, and simple deployment paths.
-
+Agents should bias toward low-cost triage, minimal source copying, explicit handoffs, reviewed dependencies, and simple local workflows.

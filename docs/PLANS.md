@@ -30,7 +30,6 @@ Execution plans live under `docs/exec-plans/active/` while work is in progress a
 
 ## Planning Rules
 
-- Create a plan for work that touches cryptography, data governance, clinical workflows, or architecture.
+- Create a plan for work that touches architecture, input contracts, agent routing, external downloads, or generated-output conventions.
 - Keep plans small enough to finish and verify.
 - Record unresolved risk in `docs/exec-plans/tech-debt-tracker.md`.
-

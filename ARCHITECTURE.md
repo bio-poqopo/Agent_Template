@@ -2,110 +2,75 @@
 
 ## System Intent
 
-This system enables useful computation over sensitive genetics and healthcare data while reducing raw-data exposure. The architecture should make it possible to run selected analytics on encrypted feature vectors, clinical attributes, or genomic summaries without giving compute services access to plaintext inputs.
+This repository provides a multi-agent harness for scientific paper analysis and research-topic discovery. The architecture should make paper intake, abstract triage, full-paper analysis, evidence synthesis, topic scouting, and topic review explicit and auditable.
 
 ## Architectural Principles
 
-- Keep raw data close to the data owner.
-- Encrypt before data leaves a trusted boundary.
-- Make trust boundaries explicit in diagrams, APIs, and specs.
-- Separate research pipelines from clinical or production workflows.
-- Prefer simple, auditable components over clever invisible machinery.
-- Make encrypted and plaintext-equivalent execution paths testable against the same fixtures.
+- Keep source inputs and derived analysis notes separate.
+- Prefer metadata and abstracts before expensive full-document parsing.
+- Make agent responsibilities and handoffs explicit.
+- Preserve evidence provenance for every generated topic.
+- Keep presentation generation out of the paper topic discovery workflow.
+- Prefer simple, inspectable module contracts over hidden orchestration logic.
 
 ## High-Level Components
 
-1. Client or Data Owner Environment
-   - Ingests source records.
-   - Validates and normalizes data.
-   - Encodes features for encrypted computation.
-   - Owns encryption keys unless a reviewed delegated-key design is approved.
+1. Research Harness
+   - Organizes paper intake, paper analysis, evidence synthesis, and topic discovery.
+   - Stores derived research notes under `analysis/`.
+   - Uses sub-agent module contracts under `harness/agents/`.
+   - Reads workflow definitions from `harness/workflows/`.
+   - Does not generate PPT, slide, or presentation outputs in the paper topic discovery workflow.
 
-2. HE Computation Service
-   - Receives ciphertexts and public/evaluation keys.
-   - Executes approved encrypted programs.
-   - Returns ciphertext outputs.
-   - Does not access plaintext source data.
+2. Paper Input Workspace
+   - Accepts DOI, stable URLs, abstract text, metadata files, or local PDFs.
+   - Stores local queue files and optional PDFs under `papers/`.
+   - Treats PDF parsing as a lazy full-analysis step.
 
-3. Result Decryption And Interpretation
-   - Decrypts results inside a trusted boundary.
-   - Applies post-processing, confidence checks, and reporting.
-   - Separates research output from clinical interpretation.
+3. Analysis Workspace
+   - Stores per-paper `full.md` outputs under `analysis/<topic>/<paper-title>/`.
+   - Stores cross-paper topic proposals under `analysis/<topic>/topic-candidates.md`.
+   - Keeps generated claims traceable to source papers and sections.
 
-4. Audit And Governance Layer
-   - Records job metadata, parameter versions, model versions, and approvals.
-   - Avoids sensitive payload logging.
-   - Supports reproducibility and compliance review.
+4. Documentation Layer
+   - Uses `docs/agents/` for durable agent responsibility contracts.
+   - Uses `docs/product-specs/` for product behavior.
+   - Uses `docs/input-data/` for input contracts.
+   - Uses `docs/reference-specs/` for external workflow references.
 
 ## Data Flow
 
 ```mermaid
 flowchart LR
-    A["Data owner: genomic and clinical source data"] --> B["Validation and feature encoding"]
-    B --> C["Encryption and key preparation"]
-    C --> D["HE computation service"]
-    D --> E["Encrypted result"]
-    E --> F["Trusted decryption boundary"]
-    F --> G["Research or clinical-facing report"]
-    H["Audit metadata"] -.-> B
-    H -.-> D
-    H -.-> F
+    A["User-provided DOI, URL, abstract, metadata, or PDF"] --> B["Paper intake"]
+    B --> C["Abstract triage"]
+    C --> D["Optional full-paper analysis"]
+    D --> E["Evidence synthesis"]
+    E --> F["Topic scouting"]
+    F --> G["Topic review"]
+    G --> H["analysis/<topic>/topic-candidates.md"]
+    D --> I["analysis/<topic>/<paper-title>/full.md"]
 ```
-
-## Trust Boundaries
-
-- Source data boundary: raw PHI/genomic data exists only where explicitly permitted.
-- Encryption boundary: plaintext becomes ciphertext before external computation.
-- Compute boundary: compute services operate on ciphertext and approved metadata.
-- Decryption boundary: outputs are decrypted only in an authorized environment.
-- Reporting boundary: interpreted results are labeled by intended use and reviewed risk.
-
-## Cryptography Layer
-
-Scheme selection must be documented per workload. The encryption method specs in `docs/encryption_method/` define the concrete library, encoding, key handling, and ciphertext metadata contracts.
-
-Default library:
-
-- TenSEAL for initial derived-vector workflows.
-
-Expected patterns:
-
-- CKKS for approximate polygenic risk scoring, similarity search, and aggregate analytics.
-- BFV/BGV for exact count, set membership, or integer logic where precision matters.
-- Bootstrapped Boolean-style FHE only for workflows that cannot be represented efficiently with packed arithmetic.
-
-Every encrypted program should record:
-
-- Scheme and library.
-- Parameter set.
-- Encoding strategy.
-- Multiplicative depth.
-- Precision target.
-- Batching shape.
-- Key material required.
-- Expected ciphertext expansion.
-- Benchmark envelope.
 
 ## Data Model Categories
 
-- Identity metadata: direct identifiers and linkage keys. Avoid in core computation.
-- Clinical features: labs, diagnoses, medications, outcomes, phenotype labels.
-- Genomic features: variants, genotype encodings, PRS features, annotation vectors.
-- Governance metadata: consent, study protocol, data use permissions, audit events.
-- Computation artifacts: ciphertexts, public keys, evaluation keys, encrypted outputs.
+- Source records: URLs, DOIs, abstracts, metadata files, and local PDF paths.
+- Paper identity: title, authors, year, venue, DOI or URL, and field.
+- Analysis artifacts: per-paper `full.md` files and evidence tables.
+- Topic artifacts: candidate topics, review decisions, risks, and next steps.
+- Operational metadata: retrieval status, parsing status, parse limitations, and module handoffs.
 
 ## Deployment Stance
 
-The default architecture should support local development with synthetic data and a path toward production isolation:
+The default architecture supports local development and document-driven iteration:
 
-- Local dev: synthetic fixtures and deterministic test vectors.
-- Research mode: controlled datasets, explicit approvals, strong audit trails.
-- Production mode: formal key management, access controls, incident process, and compliance review.
+- Local dev: Markdown specs, YAML module contracts, and local analysis outputs.
+- Research mode: topic queues, per-paper notes, and reviewed topic candidates.
+- Future runtime: an orchestrator may read `harness/registry.yaml` and workflow YAML files.
 
 ## Open Decisions
 
-- Primary HE library and language bindings.
-- Supported first use case.
-- Key ownership and rotation model.
-- Whether encrypted computation is batch-only, interactive, or both.
-- Whether any secure multi-party computation or trusted execution environment is in scope.
+- Whether the first runtime orchestrator is a CLI, app service, or agent-runner integration.
+- How DOI/URL metadata retrieval should be cached.
+- Which PDF parser should be used for optional full-paper analysis.
+- How topic-candidate scores should be stored when multiple reviewers are involved.

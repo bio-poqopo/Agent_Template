@@ -1,0 +1,23 @@
+id: evidence-synthesis
+kind: sub_agent
+version: 0.1.0
+entrypoint: AGENT.md
+description: Extract datasets, figures, tables, metrics, baselines, and evidence strength.
+reads:
+  - docs/agents/paper-topic-discovery.md
+  - harness/workflows/paper-topic-discovery.md
+inputs:
+  - paper_text_or_pdf
+  - full_analysis_draft
+outputs:
+  - evidence_table
+  - result_summary
+handoff_to:
+  - full-paper-analysis
+  - topic-scout
+  - topic-reviewer
+excludes:
+  - figure_assets_for_slides
+  - ppt
+  - slides
+

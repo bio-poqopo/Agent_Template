@@ -1,0 +1,21 @@
+id: abstract-triage
+kind: sub_agent
+version: 0.1.0
+entrypoint: AGENT.md
+description: Analyze abstracts and decide whether a paper merits full analysis for topic discovery.
+reads:
+  - docs/agents/paper-topic-discovery.md
+  - harness/workflows/paper-topic-discovery.md
+inputs:
+  - paper_identity
+  - abstract_text
+outputs:
+  - abstract_summary
+  - full_analysis_recommendation
+handoff_to:
+  - full-paper-analysis
+  - topic-scout
+excludes:
+  - ppt
+  - slides
+

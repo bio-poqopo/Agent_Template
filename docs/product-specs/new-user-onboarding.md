@@ -2,49 +2,48 @@
 
 ## Summary
 
-New users should understand what the system can do, what data is safe to use, and what setup is required before running encrypted healthcare or genetics workflows.
+New users should understand how to provide paper candidates, how the harness triages them, and where generated analyses are stored.
 
 ## Target Users
 
-- Biomedical researchers.
-- Clinical data science teams.
-- Privacy engineering teams.
-- Health organization technical administrators.
+- Researchers.
+- Students.
+- Research engineers.
+- Lab or project coordinators.
 
 ## User Goals
 
-- Create a project without exposing real sensitive data.
-- Understand whether their intended workflow is research, operational, or clinical.
-- Learn what inputs are required for encrypted computation.
-- Confirm that keys, data custody, and outputs are handled in the right place.
+- Create a topic-discovery workspace.
+- Provide DOI, URL, abstract, metadata, or optional PDF inputs.
+- Understand when PDF parsing is required.
+- Find generated per-paper analyses and topic candidates.
 
 ## Core Flow
 
-1. User creates an organization or project.
-2. User chooses a workflow category, such as risk scoring, cohort matching, or encrypted analytics.
-3. System explains allowed data types and prohibited data uploads.
-4. User selects synthetic sample data or registers metadata for an approved dataset.
-5. User reviews encryption and key ownership expectations.
-6. User runs a sample encrypted computation.
-7. System shows encrypted-job lifecycle, decrypted-result boundary, and audit trail.
+1. User creates or selects a topic workspace.
+2. User provides a DOI/URL list, abstract text, metadata queue, or local PDF path.
+3. System explains that DOI/URL/abstract triage is preferred before PDF parsing.
+4. User confirms or edits the topic label.
+5. System runs intake and abstract triage.
+6. System performs full-paper analysis only for accepted papers or explicit requests.
+7. System writes `full.md` and `topic-candidates.md` outputs.
 
 ## Acceptance Criteria
 
-- Users can complete onboarding using synthetic data only.
-- The UI clearly marks research-only workflows.
-- The user sees where plaintext may exist and where ciphertext is used.
-- The onboarding flow does not request raw PHI or real genomic files.
-- Audit metadata is created for the sample job.
+- Users can complete onboarding with DOI or URL inputs only.
+- The workflow clearly explains when a PDF is optional versus required.
+- The user sees where local inputs and generated outputs are stored.
+- The onboarding flow does not request raw PDFs before triage.
+- Source metadata is recorded for the sample run.
 
 ## Risks
 
-- Users may assume HE makes every part of the workflow private.
-- Users may upload sensitive data too early.
-- Users may misunderstand approximate HE precision.
+- Users may upload PDFs when links or abstracts are enough.
+- Users may treat generated topic candidates as final research claims.
+- Users may provide sources that cannot be retrieved or parsed.
 
 ## Out Of Scope
 
-- Clinical validation.
-- Production compliance attestation.
-- Real patient onboarding.
-
+- Presentation generation.
+- Full literature search automation.
+- Publication-readiness review.

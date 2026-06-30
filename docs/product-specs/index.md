@@ -14,4 +14,5 @@ Each spec should define:
 
 ## Current Specs
 
-- `new-user-onboarding.md`: first-run onboarding for users working with encrypted genetics and healthcare workflows.
+- `new-user-onboarding.md`: first-run onboarding for paper topic discovery users.
+- `paper-topic-discovery.md`: multi-agent paper analysis workflow for turning scientific papers into candidate research topics.

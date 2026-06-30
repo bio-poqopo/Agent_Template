@@ -1,11 +1,18 @@
 # Domain Agents
 
-This directory defines specialized domain-agent responsibilities.
+This directory defines durable responsibility contracts for agentic workflows.
 
-Domain agent docs are routing and responsibility contracts. They should explain which source-of-truth docs an agent reads, what decisions it owns, what outputs it should produce, and what it must hand off to another spec or agent.
+Runtime sub-agent modules live under `harness/agents/`. The docs in this directory are the source of truth for what those modules are allowed to decide, which documents they must read, and when they should hand work to another module.
 
-They should not duplicate full input-data, preprocessing, encryption, security, or product specs.
+## Current Agent Workflows
 
-## Current Agents
+- `paper-topic-discovery.md`: multi-agent paper analysis and research-topic discovery workflow.
 
-- `rna-expression-analysis.md`: domain agent for RNA expression matrix interpretation, Scanpy-style preprocessing decisions, and HE-ready derived artifact selection.
+## Relationship To Harness Modules
+
+- `docs/agents/*.md` defines long-lived behavior and boundaries.
+- `harness/agents/*/module.yaml` defines orchestration metadata.
+- `harness/agents/*/AGENT.md` defines module-local operating instructions.
+
+Do not put PPT, slide deck, or presentation behavior into the paper topic discovery workflow unless a separate product spec explicitly reintroduces it.
+

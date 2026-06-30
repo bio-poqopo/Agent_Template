@@ -1,0 +1,22 @@
+id: methods-analysis
+kind: sub_agent
+version: 0.1.0
+entrypoint: AGENT.md
+description: Optional deep analysis for computational method papers.
+reads:
+  - docs/agents/paper-topic-discovery.md
+  - harness/workflows/paper-topic-discovery.md
+inputs:
+  - method_sections
+  - benchmark_sections
+outputs:
+  - methods_analysis_section
+handoff_to:
+  - full-paper-analysis
+  - evidence-synthesis
+  - topic-scout
+excludes:
+  - review_only_method_taxonomy
+  - ppt
+  - slides
+

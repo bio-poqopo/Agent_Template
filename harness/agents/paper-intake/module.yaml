@@ -1,0 +1,27 @@
+id: paper-intake
+kind: sub_agent
+version: 0.1.0
+entrypoint: AGENT.md
+description: Register paper inputs, determine topic paths, and extract basic paper identity.
+reads:
+  - docs/input-data/papers.md
+  - docs/agents/paper-topic-discovery.md
+  - harness/workflows/paper-topic-discovery.md
+inputs:
+  - paper_url
+  - doi
+  - paper_path
+  - abstract_text
+  - metadata_file
+  - optional_topic_label
+outputs:
+  - paper_identity
+  - source_record
+  - analysis_output_path
+handoff_to:
+  - abstract-triage
+  - full-paper-analysis
+excludes:
+  - ppt
+  - slides
+  - presentation_deck

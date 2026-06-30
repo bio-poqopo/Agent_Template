@@ -1,0 +1,56 @@
+id: paper-topic-discovery
+kind: workflow
+version: 0.1.0
+description: Analyze scientific papers and synthesize candidate research topics.
+entrypoint: paper-intake
+inputs:
+  - paper_url
+  - doi
+  - paper_path
+  - abstract_text
+  - metadata_file
+  - optional_topic_label
+  - optional_domain_focus
+outputs:
+  - analysis/<topic>/<paper-title>/full.md
+  - analysis/<topic>/topic-candidates.md
+steps:
+  - id: intake
+    agent: paper-intake
+    required: true
+  - id: abstract_triage
+    agent: abstract-triage
+    required: true
+  - id: full_analysis
+    agent: full-paper-analysis
+    required: true
+    condition: full_analysis_requested_or_triage_accepts_paper
+  - id: methods_analysis
+    agent: methods-analysis
+    required: false
+    condition: paper_is_computational_methods_centered
+  - id: evidence_synthesis
+    agent: evidence-synthesis
+    required: true
+  - id: topic_scout
+    agent: topic-scout
+    required: true
+  - id: topic_review
+    agent: topic-reviewer
+    required: true
+question_answering:
+  agent: question-answering
+  source_priority: analysis_full_md_first
+excluded_capabilities:
+  - ppt
+  - slides
+  - presentation_deck
+  - slide_design
+input_policy:
+  preferred_order:
+    - existing_analysis_full_md
+    - doi_or_url
+    - abstract_text
+    - metadata_file
+    - local_pdf
+  pdf_parsing: lazy

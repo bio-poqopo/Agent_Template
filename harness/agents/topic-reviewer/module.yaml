@@ -1,0 +1,22 @@
+id: topic-reviewer
+kind: sub_agent
+version: 0.1.0
+entrypoint: AGENT.md
+description: Review and rank candidate research topics.
+reads:
+  - docs/product-specs/paper-topic-discovery.md
+  - docs/PRODUCT_SENSE.md
+  - docs/QUALITY_SCORE.md
+  - ARCHITECTURE.md
+  - docs/SECURITY.md
+inputs:
+  - topic_candidates
+outputs:
+  - reviewed_topic_candidates
+  - rejected_topic_candidates
+handoff_to:
+  - question-answering
+excludes:
+  - ppt
+  - slides
+  - presentation_deck

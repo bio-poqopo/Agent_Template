@@ -2,31 +2,30 @@
 
 ## Product North Star
 
-Enable useful health and genetics computation while reducing the need to expose raw sensitive data.
+Help researchers turn scientific papers into defensible, evidence-linked research-topic candidates.
 
 ## Good Product Decisions
 
-- Reduce sensitive-data movement.
-- Make trust boundaries understandable.
-- Help researchers and clinical teams avoid accidental misuse.
+- Reduce unnecessary paper parsing.
+- Make source evidence easy to audit.
+- Help researchers distinguish paper summaries from researchable topic ideas.
 - Make workflows auditable.
-- Prefer real user confidence over impressive cryptographic demos.
+- Prefer concrete next steps over broad literature summaries.
 
 ## Bad Product Smells
 
-- Claims that HE alone solves all privacy concerns.
-- Onboarding that requires sensitive data too early.
-- Clinical-looking outputs without validation.
-- Hidden precision loss or unexplained approximation.
-- Security controls that exist only in documentation.
+- Topics that only restate a paper title.
+- PDF parsing before abstract triage.
+- Claims without source-paper evidence.
+- Generated topic lists with no feasibility or risk review.
+- Hidden assumptions about data availability.
 
 ## Prioritization Heuristic
 
 Favor work that improves one of:
 
-- Privacy posture.
-- Scientific validity.
+- Evidence traceability.
 - Workflow clarity.
 - Operational reliability.
-- Time-to-first-safe-demo with synthetic data.
-
+- Time-to-first-topic-candidate.
+- Research usefulness.

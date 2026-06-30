@@ -1,0 +1,23 @@
+version: 0.1.0
+kind: harness_registry
+workflows:
+  - id: paper-topic-discovery
+    path: workflows/paper-topic-discovery.yaml
+agents:
+  - id: paper-intake
+    path: agents/paper-intake/module.yaml
+  - id: abstract-triage
+    path: agents/abstract-triage/module.yaml
+  - id: full-paper-analysis
+    path: agents/full-paper-analysis/module.yaml
+  - id: methods-analysis
+    path: agents/methods-analysis/module.yaml
+  - id: evidence-synthesis
+    path: agents/evidence-synthesis/module.yaml
+  - id: topic-scout
+    path: agents/topic-scout/module.yaml
+  - id: topic-reviewer
+    path: agents/topic-reviewer/module.yaml
+  - id: question-answering
+    path: agents/question-answering/module.yaml
+

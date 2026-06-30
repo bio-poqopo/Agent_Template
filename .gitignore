@@ -1,0 +1,6 @@
+papers/*
+!papers/README.md
+!papers/.gitkeep
+
+.DS_Store
+

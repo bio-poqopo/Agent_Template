@@ -1,0 +1,19 @@
+id: question-answering
+kind: sub_agent
+version: 0.1.0
+entrypoint: AGENT.md
+description: Answer questions from existing paper analyses before using outside sources.
+reads:
+  - docs/agents/paper-topic-discovery.md
+  - harness/workflows/paper-topic-discovery.md
+inputs:
+  - user_question
+  - analysis_full_md_files
+outputs:
+  - grounded_answer
+handoff_to: []
+excludes:
+  - unsupported_claims
+  - ppt
+  - slides
+

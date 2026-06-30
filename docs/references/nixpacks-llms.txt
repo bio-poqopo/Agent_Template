@@ -6,6 +6,5 @@ If Nixpacks is introduced:
 - Record required runtime versions.
 - Keep build commands deterministic.
 - Avoid relying on production secrets at build time.
-- Document any native dependencies required by HE libraries.
+- Document any native dependencies required by parsers or analysis tooling.
 - Verify that generated images do not include sensitive data or local fixtures.
-

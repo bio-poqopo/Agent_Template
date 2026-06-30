@@ -10,9 +10,9 @@ Each reference spec should define:
 - What the reference is used for.
 - Which parts are adopted.
 - Which parts are explicitly not adopted.
-- How local input-data or encryption specs map to the reference.
+- How local input-data or workflow specs map to the reference.
 - Version or stability notes where relevant.
 
 ## Current Specs
 
-- `scanpy.md`: Scanpy reference workflow for preprocessing filtered 10x RNA expression matrices.
+- `bioproject01-epigenomics.md`: reference pattern for paper analysis and topic discovery, adapted without PPT or slide workflows.

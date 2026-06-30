@@ -1,0 +1,24 @@
+id: full-paper-analysis
+kind: sub_agent
+version: 0.1.0
+entrypoint: AGENT.md
+description: Produce the per-paper full.md analysis used for later topic synthesis.
+reads:
+  - docs/agents/paper-topic-discovery.md
+  - docs/input-data/papers.md
+  - harness/workflows/paper-topic-discovery.md
+inputs:
+  - paper_identity
+  - paper_text_or_pdf
+  - abstract_summary
+outputs:
+  - analysis_full_md
+handoff_to:
+  - methods-analysis
+  - evidence-synthesis
+  - topic-scout
+excludes:
+  - ppt
+  - slides
+  - presentation_deck
+
