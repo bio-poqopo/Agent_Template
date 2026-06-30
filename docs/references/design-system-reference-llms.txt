@@ -1,0 +1,11 @@
+Design system reference for LLM agents.
+
+Current status: no formal design system has been selected.
+
+Default guidance:
+- Build interfaces for expert healthcare and research users.
+- Prefer calm, dense, legible layouts over marketing-style pages.
+- Use clear status, provenance, warnings, and audit affordances.
+- Avoid visual patterns that imply clinical certainty where the workflow is research-only.
+- Make sensitive-data boundaries visible through labels, states, and confirmations.
+

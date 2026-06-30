@@ -1,0 +1,11 @@
+Nixpacks reference for LLM agents.
+
+Current status: deployment tooling has not been selected.
+
+If Nixpacks is introduced:
+- Record required runtime versions.
+- Keep build commands deterministic.
+- Avoid relying on production secrets at build time.
+- Document any native dependencies required by HE libraries.
+- Verify that generated images do not include sensitive data or local fixtures.
+

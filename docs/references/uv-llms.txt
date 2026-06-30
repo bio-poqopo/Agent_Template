@@ -1,0 +1,11 @@
+uv reference for LLM agents.
+
+Current status: Python dependency tooling has not been selected.
+
+If uv is introduced:
+- Pin Python versions and dependency groups.
+- Separate runtime, development, benchmark, and notebook dependencies.
+- Keep lockfiles committed when the project becomes executable.
+- Avoid dependency drift in cryptography, numerical, and healthcare parsing libraries.
+- Document commands for tests, linting, type checks, and benchmarks.
+
